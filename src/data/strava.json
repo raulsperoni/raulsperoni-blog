@@ -1,13 +1,13 @@
 {
-  "lastUpdated": "2026-12-09T15:59:31.294Z",
+  "lastUpdated": "2026-12-10T17:46:31.936Z",
   "stats": {
     "biggest_ride_distance": 179104,
     "biggest_climb_elevation_gain": 12656.2,
     "recent_ride_totals": {
-      "count": 6,
-      "distance": 293545.60000000003,
-      "moving_time": 37815,
-      "elapsed_time": 40902,
+      "count": 5,
+      "distance": 278661.4,
+      "moving_time": 34745,
+      "elapsed_time": 37832,
       "elevation_gain": 1069,
       "achievement_count": 12
     },
@@ -19,19 +19,19 @@
       "elevation_gain": 561164.8
     },
     "recent_run_totals": {
-      "count": 7,
-      "distance": 82036.4,
-      "moving_time": 25683,
-      "elapsed_time": 25779,
-      "elevation_gain": 269,
+      "count": 8,
+      "distance": 98039.7,
+      "moving_time": 30914,
+      "elapsed_time": 31041,
+      "elevation_gain": 349,
       "achievement_count": 0
     },
     "all_run_totals": {
-      "count": 1168,
-      "distance": 9148729.499999996,
-      "moving_time": 2888902,
-      "elapsed_time": 2962679,
-      "elevation_gain": 681009.1000000001
+      "count": 1169,
+      "distance": 9164732.799999995,
+      "moving_time": 2894133,
+      "elapsed_time": 2967941,
+      "elevation_gain": 681089.1000000001
     },
     "recent_swim_totals": {
       "count": 8,
@@ -56,11 +56,11 @@
       "elevation_gain": 12889
     },
     "ytd_run_totals": {
-      "count": 126,
-      "distance": 1400312,
-      "moving_time": 429816,
-      "elapsed_time": 433248,
-      "elevation_gain": 5797
+      "count": 127,
+      "distance": 1416315,
+      "moving_time": 435047,
+      "elapsed_time": 438510,
+      "elevation_gain": 5877
     },
     "ytd_swim_totals": {
       "count": 82,
@@ -71,6 +71,17 @@
     }
   },
   "recentActivities": [
+    {
+      "id": 21290771962,
+      "name": "Afternoon Run",
+      "distance": 16003.3,
+      "moving_time": 5231,
+      "elapsed_time": 5262,
+      "total_elevation_gain": 80,
+      "type": "Run",
+      "sport_type": "Run",
+      "start_date_local": "2026-12-09T00:00:00Z"
+    },
     {
       "id": 21271119845,
       "name": "Morning Swim",

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T22:42:37.109Z",
+  "lastUpdated": "2026-12-16T13:59:32.495Z",
   "stats": {
     "biggest_ride_distance": 179104,
     "biggest_climb_elevation_gain": 12656.2,
@@ -35,9 +35,9 @@
     },
     "recent_swim_totals": {
       "count": 7,
-      "distance": 16247.1,
-      "moving_time": 17139,
-      "elapsed_time": 23348,
+      "distance": 16547.1,
+      "moving_time": 17703,
+      "elapsed_time": 23184,
       "elevation_gain": 9.4,
       "achievement_count": 0
     },
@@ -71,6 +71,17 @@
     }
   },
   "recentActivities": [
+    {
+      "id": 21364512269,
+      "name": "Morning Weight Training",
+      "distance": 0,
+      "moving_time": 2354,
+      "elapsed_time": 2354,
+      "total_elevation_gain": 0,
+      "type": "WeightTraining",
+      "sport_type": "WeightTraining",
+      "start_date_local": "2026-12-16T00:00:00Z"
+    },
     {
       "id": 21352067034,
       "name": "Morning Swim",

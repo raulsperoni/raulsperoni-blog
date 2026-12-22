@@ -1,29 +1,29 @@
 {
-  "lastUpdated": "2026-12-21T10:09:20.559Z",
+  "lastUpdated": "2026-12-22T09:52:55.859Z",
   "stats": {
     "biggest_ride_distance": 179104,
     "biggest_climb_elevation_gain": 12656.2,
     "recent_ride_totals": {
-      "count": 4,
-      "distance": 189282.3,
-      "moving_time": 24446,
-      "elapsed_time": 25940,
+      "count": 5,
+      "distance": 201511.9,
+      "moving_time": 26247,
+      "elapsed_time": 27741,
       "elevation_gain": 632,
       "achievement_count": 2
     },
     "all_ride_totals": {
-      "count": 590,
-      "distance": 18998291.900000006,
-      "moving_time": 2387204,
-      "elapsed_time": 2545538,
+      "count": 591,
+      "distance": 19010521.500000004,
+      "moving_time": 2389005,
+      "elapsed_time": 2547339,
       "elevation_gain": 561385.8
     },
     "recent_run_totals": {
-      "count": 10,
-      "distance": 113115.80000000002,
-      "moving_time": 35599,
-      "elapsed_time": 35723,
-      "elevation_gain": 334,
+      "count": 9,
+      "distance": 104185.80000000002,
+      "moving_time": 32795,
+      "elapsed_time": 32919,
+      "elevation_gain": 310,
       "achievement_count": 1
     },
     "all_run_totals": {
@@ -49,10 +49,10 @@
       "elevation_gain": 462.50000000000006
     },
     "ytd_ride_totals": {
-      "count": 75,
-      "distance": 3929559,
-      "moving_time": 474347,
-      "elapsed_time": 508851,
+      "count": 76,
+      "distance": 3941788,
+      "moving_time": 476148,
+      "elapsed_time": 510652,
       "elevation_gain": 13110
     },
     "ytd_run_totals": {
@@ -71,6 +71,28 @@
     }
   },
   "recentActivities": [
+    {
+      "id": 21423298416,
+      "name": "Afternoon Weight Training",
+      "distance": 0,
+      "moving_time": 2665,
+      "elapsed_time": 2665,
+      "total_elevation_gain": 0,
+      "type": "WeightTraining",
+      "sport_type": "WeightTraining",
+      "start_date_local": "2026-12-21T00:00:00Z"
+    },
+    {
+      "id": 21423808465,
+      "name": "Afternoon Ride",
+      "distance": 12229.6,
+      "moving_time": 1801,
+      "elapsed_time": 1801,
+      "total_elevation_gain": 0,
+      "type": "Ride",
+      "sport_type": "Ride",
+      "start_date_local": "2026-12-21T00:00:00Z"
+    },
     {
       "id": 21410217509,
       "name": "Morning Ride",

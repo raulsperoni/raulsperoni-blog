@@ -1,59 +1,26 @@
 ---
-title: 'Prototype in a strict language, ship in Python stdlib'
-description: 'What building two agent CLIs in Blood v0.0.19 and porting them to Python taught me about model checking, GraphQL batching, UTF-8 traps, and Python 3.11.'
+title: 'I built two tools in a new language, now I want to learn it'
+description: 'I tried Blood on two CLIs I actually needed. They work, they are verified, and now I have to sit down and study them.'
 pubDate: 'Dec 23 2026'
-tags: [blood, python, sqlite, claude-code]
+tags: [blood, python, claude-code]
 ---
 
-I wanted to try **Blood** (`v0.0.19`) — a self-hosting systems language with no `unsafe`, no GC, typed effects, linear types, and a built-in finite-state model checker — on something real instead of a toy benchmark. I built two local CLIs for running parallel coding agents: a git worktree lifecycle manager (`new`, `status`, `clean`) and a batched GitHub PR watcher + SQLite inbox (`watch`, `inbox`, `reply`). Then I benchmarked both against Python 3 stdlib on my actual workspace (26 repos, 186 worktrees, 36 open PRs) and ported the proven contract to zero-dependency Python so teammates could install it without a new compiler.
+I never got the chance to try Rust. Then the OpenCode team released [Blood](https://blood-lang.org), a systems language with a model checker built in, and it seemed more approachable.
 
-## Model checks are only as honest as their mutants
+So I built two small CLIs I needed for running coding agents in parallel, with an agent writing the code. One manages git worktrees, the other watches my GitHub PRs.
 
-Blood's compiler and `pkg/verify` forced every invariant into the open before I wrote a line of Python. Adding the pure-Blood SQLite package (`bsqlite`) failed to compile until I declared explicit capability grants (`caps: [.Clock, .Fs, .Stdio]`), and unconsumed DB handles on early `?` returns were compile errors until guarded with `errdefer bsqlite.Database.close(move db)`.
+The compiler is strict. Adding SQLite didn't compile until the program declared it could touch the clock, the filesystem and stdio. Returning early without closing the database is a compile error too.
 
-More useful than the passing model checks were the **negative mutants**. For the worktree reaper I proved no interleaving of edits, commits, pushes, or active terminals can delete an unsafe worktree — then wrote a second model without the TOCTOU pre-delete re-check and asserted it returned `Violated`. Same for the PR watcher: proved `approved and green` never fires while a `[blocking]` thread is unresolved, then proved removing that gate produces a reachable counterexample. Without a failing mutant, a green model check just tells you your state space might be too small.
+The model checker goes further. It checked that no mix of edits, commits and pushes could make my tool delete a worktree with unsaved work. Then we removed the safety check on purpose, to see if it would notice. It did.
 
-## Know whether the speedup is the language or the query shape
-
-Measured on Apple M5 Max (macOS arm64), Blood `v0.0.19` vs Python `3.15.2`:
-
-| Benchmark | Blood (`v0.0.19`) | Python 3 Stdlib | Speedup |
-|---|---:|---:|---:|
-| Cold CLI startup (`--help`, 15 runs) | **3.2 ms** (1.8 MB RSS) | 35.4 ms (22.1 MB RSS) | **10.9×** |
-| Cached PR inbox (36 PRs in SQLite) | **4.7 ms** (5.9 MB RSS) | 22.4 ms (18.6 MB RSS) | **4.7×** |
-| Multi-PR watch (5 real PRs, `--once`) | **2.89 s** (1 GraphQL call) | 12.77 s (20 REST calls) | **4.4×** |
-| Worktree scan (26 repos, 186 worktrees) | **3.06 s** (`run_batch=16`) | 3.18 s (`threads=16`) / 8.06 s (seq) | **1.04× vs 16-thread** |
-
-Three different lessons live in that table:
-
-- **Native code wins startup and local reads.** 3–4 ms is fast enough for shell prompts and hooks. Bonus: Blood's pure-Blood SQLite WAL engine (`bsqlite`) wrote `~/.cache/pr-watch/factory.db`, and Python's `sqlite3` read the exact same file with zero conversion.
-- **Architecture beats language.** The 4.4× PR watch speedup came from collapsing 4×N `gh` REST subprocesses into **one aliased GraphQL query** (20 PRs per request). That 20× subprocess cut carried straight into the Python port.
-- **Subprocess walls ignore your language.** Scanning 186 worktrees forks 584 `git` processes. Parallelizing to 16 workers beat sequential by 2.6×, and Blood (3.06 s) and Python `ThreadPoolExecutor(16)` (3.18 s) effectively tied.
-
-## Two bugs that only showed up on real data and old CI
-
-Every Blood unit test passed with ASCII strings. The first run against my live GitHub inbox crashed immediately on a Spanish PR title (`ñandú`, `—`):
+None of that stopped it from crashing on the first PR title in Spanish:
 
 ```text
 blood trap: utf8_boundary in pr:pr.ascii_lower
 ```
 
-Slicing `s[i..i+1]` landed mid-codepoint. Folding ASCII on raw byte buffers (`0x41..=0x5A`, which never appear as UTF-8 continuation bytes) and truncating with `floor_char_boundary` fixed it.
+It was slicing strings byte by byte, and all the tests were ASCII.
 
-Then the Python port passed locally on 3.15, Ubuntu `3.x`, and Windows `3.x` — and blew up on **Python 3.11** when the test dynamically loaded an extensionless CLI script (`wt`):
+In the end I ported both to plain Python, so teammates could install them without a new compiler.
 
-```text
-File ".../lib/python3.11/dataclasses.py", line 712, in _is_type
-    ns = sys.modules.get(cls.__module__).__dict__
-AttributeError: 'NoneType' object has no attribute '__dict__'
-```
-
-On Python 3.11 (fixed in 3.12+), `@dataclass` with `from __future__ import annotations` looks up `sys.modules[cls.__module__]` while the class body runs. Register the module before `exec_module`:
-
-```python
-mod = importlib.util.module_from_spec(spec)
-sys.modules[spec.name] = mod  # required on Python 3.11
-spec.loader.exec_module(mod)
-```
-
-**Prototype in the strictest tool that makes invalid states loud; distribute in the most boring runtime your team already has.** And move rules that must never break (`gh pr merge`, force-pushing `main`) out of `CLAUDE.md` and into fail-open hooks.
+The annoying part is that now I want to sit down and study these hardened, verified tools, to see how they are written and how they work. AFTER I made them. Crazy world we are living in.

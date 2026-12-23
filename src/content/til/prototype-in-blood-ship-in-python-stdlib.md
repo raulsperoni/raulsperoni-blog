@@ -1,6 +1,6 @@
 ---
 title: 'I built two tools in a new language, now I want to learn it'
-description: 'I tried Blood on two CLIs I actually needed. They work, they are verified, and now I have to sit down and study them.'
+description: 'I tried Blood on two CLIs I actually needed. They work, parts of them are verified, and now I have to sit down and study them.'
 pubDate: 'Dec 23 2026'
 tags: [blood, python, claude-code]
 ---

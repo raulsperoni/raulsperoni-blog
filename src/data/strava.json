@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-24T09:54:02.249Z",
+  "lastUpdated": "2026-12-25T09:56:43.295Z",
   "stats": {
     "biggest_ride_distance": 179104,
     "biggest_climb_elevation_gain": 12656.2,
@@ -34,10 +34,10 @@
       "elevation_gain": 681199.1000000001
     },
     "recent_swim_totals": {
-      "count": 6,
-      "distance": 13947.1,
-      "moving_time": 14950,
-      "elapsed_time": 19067,
+      "count": 5,
+      "distance": 11347.1,
+      "moving_time": 12247,
+      "elapsed_time": 15620,
       "elevation_gain": 9.4,
       "achievement_count": 0
     },

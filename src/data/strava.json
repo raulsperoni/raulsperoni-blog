@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28T10:55:14.129Z",
+  "lastUpdated": "2026-12-29T10:30:01.652Z",
   "stats": {
     "biggest_ride_distance": 179104,
     "biggest_climb_elevation_gain": 12656.2,
@@ -20,18 +20,18 @@
     },
     "recent_run_totals": {
       "count": 9,
-      "distance": 99703.90000000001,
-      "moving_time": 31650,
-      "elapsed_time": 31773,
-      "elevation_gain": 296,
+      "distance": 99960.70000000001,
+      "moving_time": 31581,
+      "elapsed_time": 31704,
+      "elevation_gain": 331,
       "achievement_count": 1
     },
     "all_run_totals": {
-      "count": 1174,
-      "distance": 9217811.299999997,
-      "moving_time": 2910850,
-      "elapsed_time": 2984671,
-      "elevation_gain": 681199.1000000001
+      "count": 1175,
+      "distance": 9228412.399999997,
+      "moving_time": 2914153,
+      "elapsed_time": 2987974,
+      "elevation_gain": 681261.1000000001
     },
     "recent_swim_totals": {
       "count": 4,
@@ -56,11 +56,11 @@
       "elevation_gain": 13110
     },
     "ytd_run_totals": {
-      "count": 132,
-      "distance": 1469394,
-      "moving_time": 451764,
-      "elapsed_time": 455240,
-      "elevation_gain": 5987
+      "count": 133,
+      "distance": 1479995,
+      "moving_time": 455067,
+      "elapsed_time": 458543,
+      "elevation_gain": 6049
     },
     "ytd_swim_totals": {
       "count": 84,
@@ -71,6 +71,28 @@
     }
   },
   "recentActivities": [
+    {
+      "id": 21495562788,
+      "name": "Morning Run",
+      "distance": 10601.1,
+      "moving_time": 3303,
+      "elapsed_time": 3303,
+      "total_elevation_gain": 62,
+      "type": "Run",
+      "sport_type": "Run",
+      "start_date_local": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": 21500525412,
+      "name": "Afternoon Weight Training",
+      "distance": 0,
+      "moving_time": 1704,
+      "elapsed_time": 1704,
+      "total_elevation_gain": 0,
+      "type": "WeightTraining",
+      "sport_type": "WeightTraining",
+      "start_date_local": "2026-12-28T00:00:00Z"
+    },
     {
       "id": 21446442763,
       "name": "Afternoon Weight Training",

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29T10:30:01.652Z",
+  "lastUpdated": "2026-12-30T10:22:30.687Z",
   "stats": {
     "biggest_ride_distance": 179104,
     "biggest_climb_elevation_gain": 12656.2,
@@ -19,34 +19,34 @@
       "elevation_gain": 561385.8
     },
     "recent_run_totals": {
-      "count": 9,
-      "distance": 99960.70000000001,
-      "moving_time": 31581,
-      "elapsed_time": 31704,
-      "elevation_gain": 331,
+      "count": 10,
+      "distance": 110105.5,
+      "moving_time": 34833,
+      "elapsed_time": 34956,
+      "elevation_gain": 365,
       "achievement_count": 1
     },
     "all_run_totals": {
-      "count": 1175,
-      "distance": 9228412.399999997,
-      "moving_time": 2914153,
-      "elapsed_time": 2987974,
-      "elevation_gain": 681261.1000000001
+      "count": 1176,
+      "distance": 9238557.199999996,
+      "moving_time": 2917405,
+      "elapsed_time": 2991226,
+      "elevation_gain": 681295.1000000001
     },
     "recent_swim_totals": {
-      "count": 4,
-      "distance": 9775,
-      "moving_time": 10458,
-      "elapsed_time": 13526,
-      "elevation_gain": 0,
+      "count": 5,
+      "distance": 11951.1,
+      "moving_time": 13250,
+      "elapsed_time": 16961,
+      "elevation_gain": 5.3,
       "achievement_count": 0
     },
     "all_swim_totals": {
-      "count": 689,
-      "distance": 1243849.5,
-      "moving_time": 1460689,
-      "elapsed_time": 1860515,
-      "elevation_gain": 462.50000000000006
+      "count": 690,
+      "distance": 1246025.6,
+      "moving_time": 1463481,
+      "elapsed_time": 1863950,
+      "elevation_gain": 467.80000000000007
     },
     "ytd_ride_totals": {
       "count": 76,
@@ -56,21 +56,43 @@
       "elevation_gain": 13110
     },
     "ytd_run_totals": {
-      "count": 133,
-      "distance": 1479995,
-      "moving_time": 455067,
-      "elapsed_time": 458543,
-      "elevation_gain": 6049
+      "count": 134,
+      "distance": 1490140,
+      "moving_time": 458319,
+      "elapsed_time": 461795,
+      "elevation_gain": 6083
     },
     "ytd_swim_totals": {
-      "count": 84,
-      "distance": 211385,
-      "moving_time": 225980,
-      "elapsed_time": 277335,
-      "elevation_gain": 67
+      "count": 85,
+      "distance": 213562,
+      "moving_time": 228772,
+      "elapsed_time": 280770,
+      "elevation_gain": 72.3
     }
   },
   "recentActivities": [
+    {
+      "id": 21507974931,
+      "name": "Morning Swim",
+      "distance": 2176.1,
+      "moving_time": 2792,
+      "elapsed_time": 3435,
+      "total_elevation_gain": 5.3,
+      "type": "Swim",
+      "sport_type": "Swim",
+      "start_date_local": "2026-12-29T00:00:00Z"
+    },
+    {
+      "id": 21515041248,
+      "name": "Afternoon Run",
+      "distance": 10144.8,
+      "moving_time": 3252,
+      "elapsed_time": 3252,
+      "total_elevation_gain": 34,
+      "type": "Run",
+      "sport_type": "Run",
+      "start_date_local": "2026-12-29T00:00:00Z"
+    },
     {
       "id": 21495562788,
       "name": "Morning Run",
